@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Launch Radar — tokenless protocols ranked by implied launch value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="radar-mark" aria-hidden="true"></div>
+    <div>
+      <h1>Token Launch Radar</h1>
+      <p class="sub">Protocols that still record no token, ranked by what a launch would be worth</p>
+    </div>
+  </div>
+  <div class="meta" id="meta"></div>
+</header>
+
+<section class="stats" id="stats"></section>
+
+<section class="panel chart-panel">
+  <h2>Implied launch value by category</h2>
+  <div id="categoryChart" class="chart"></div>
+</section>
+
+<section class="panel controls" aria-label="Filters">
+  <label>Search
+    <input id="fSearch" type="search" placeholder="protocol name or slug…">
+  </label>
+  <label>Category
+    <select id="fCategory"><option value="">All categories</option></select>
+  </label>
+  <label>Chain
+    <select id="fChain"><option value="">All chains</option></select>
+  </label>
+  <label>Min TVL
+    <select id="fTvl">
+      <option value="0">Any</option>
+      <option value="1000000">$1M+</option>
+      <option value="10000000">$10M+</option>
+      <option value="100000000">$100M+</option>
+      <option value="1000000000">$1B+</option>
+    </select>
+  </label>
+  <label>Min signal score
+    <input id="fScore" type="range" min="0" max="100" step="5" value="0">
+    <span id="fScoreVal" class="range-val">0</span>
+  </label>
+  <label class="check">
+    <input id="fHideRisk" type="checkbox"> Hide high-risk
+  </label>
+  <label>Sort by
+    <select id="fSort">
+      <option value="implied">Implied value</option>
+      <option value="score">Signal score</option>
+      <option value="tvl">TVL</option>
+      <option value="change7d">7d change</option>
+    </select>
+  </label>
+  <button id="fReset" type="button">Reset</button>
+</section>
+
+<main class="panel board-panel">
+  <div class="board-head">
+    <h2>The board</h2>
+    <span id="boardCount" class="count"></span>
+  </div>
+  <div class="table-wrap">
+    <table id="board">
+      <thead>
+        <tr>
+          <th>#</th><th>Protocol</th><th>Category</th><th>Chains</th>
+          <th class="num">TVL</th><th class="num">7d</th>
+          <th class="num">Implied launch value</th><th>Signal</th><th>Risk</th>
+        </tr>
+      </thead>
+      <tbody id="boardBody"></tbody>
+    </table>
+  </div>
+  <p class="hint">Click a row for the full dossier: valuation breakdown, signal components and the farm plan.</p>
+</main>
+
+<footer class="foot">
+  <p>Method: tokenless = no symbol, CoinGecko id or market cap in the sealed snapshot.
+  Wrapped/staked products of traded tokens are excluded. Implied value = TVL × median mcap/TVL of tokenized
+  peers in the same category. Estimates are heuristics, not financial advice.</p>
+</footer>
+
+<div id="detailOverlay" class="overlay" hidden>
+  <div class="detail" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+    <button id="detailClose" class="close" type="button" aria-label="Close">×</button>
+    <div id="detailBody"></div>
+  </div>
+</div>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

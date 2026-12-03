@@ -1,0 +1,7 @@
+out/
+node_modules/
+*.log
+.DS_Store
+
+# Official competition kit (downloaded bundle, not part of the entry)
+kit/
